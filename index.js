@@ -5,6 +5,11 @@ const app = express()
 
 const PORT = process.env.PORT || 3000
 
+const data = {
+    "firstname": "John",
+    "lastname": "Cena"
+}
+
 app.use(express.json())
 
 app.get('/', (req, res) => {
@@ -12,6 +17,10 @@ app.get('/', (req, res) => {
     res.status(200).json({
         message: 'getting...'
     })
+})
+
+app.get('/johncena', (req, res) => {
+    res.status(200).json(data)
 })
 
 app.post('/', (req, res) => {
